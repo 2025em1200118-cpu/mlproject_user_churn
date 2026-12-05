@@ -1,0 +1,64 @@
+{
+  "mode": "live HTTP server (http://127.0.0.1:8000)",
+  "machine": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "cpu_count": 2
+  },
+  "single_predict_ms": {
+    "p50": 14.668,
+    "p95": 18.162,
+    "p99": 23.112,
+    "mean": 15.249,
+    "max": 103.683,
+    "n": 1000,
+    "errors": 0,
+    "throughput_req_per_sec_sequential": 65.6
+  },
+  "batch_endpoint_ms": {
+    "10": {
+      "p50": 16.776,
+      "p95": 22.292,
+      "p99": 24.603,
+      "mean": 17.358,
+      "max": 25.265,
+      "records_per_sec": 596.1
+    },
+    "100": {
+      "p50": 17.65,
+      "p95": 20.861,
+      "p99": 21.868,
+      "mean": 18.109,
+      "max": 22.129,
+      "records_per_sec": 5665.7
+    },
+    "1000": {
+      "p50": 45.134,
+      "p95": 51.433,
+      "p99": 94.879,
+      "mean": 47.318,
+      "max": 112.312,
+      "records_per_sec": 22156.2
+    }
+  },
+  "offline_batch_cli": {
+    "1000": {
+      "total_seconds": 0.674,
+      "scoring_seconds": 0.042,
+      "throughput_rows_per_sec_end_to_end": 1483.3,
+      "throughput_rows_per_sec_scoring": 24013.0
+    },
+    "10000": {
+      "total_seconds": 0.145,
+      "scoring_seconds": 0.102,
+      "throughput_rows_per_sec_end_to_end": 68852.0,
+      "throughput_rows_per_sec_scoring": 98318.4
+    },
+    "100000": {
+      "total_seconds": 1.229,
+      "scoring_seconds": 0.913,
+      "throughput_rows_per_sec_end_to_end": 81362.1,
+      "throughput_rows_per_sec_scoring": 109557.3
+    }
+  }
+}

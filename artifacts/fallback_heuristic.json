@@ -1,0 +1,20 @@
+{
+  "prior": 0.2654,
+  "table": {
+    "Month-to-month|0-6": 0.5379,
+    "Month-to-month|13-24": 0.4076,
+    "Month-to-month|25-48": 0.3225,
+    "Month-to-month|49+": 0.2731,
+    "Month-to-month|7-12": 0.4366,
+    "One year|0-6": 0.0417,
+    "One year|13-24": 0.0576,
+    "One year|25-48": 0.1064,
+    "One year|49+": 0.1284,
+    "One year|7-12": 0.0862,
+    "Two year|0-6": 0.0,
+    "Two year|13-24": 0.0,
+    "Two year|25-48": 0.0214,
+    "Two year|49+": 0.0312,
+    "Two year|7-12": 0.0
+  }
+}

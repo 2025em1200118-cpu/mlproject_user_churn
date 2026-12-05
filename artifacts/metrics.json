@@ -1,0 +1,310 @@
+{
+  "production_model": "LightGBM (balanced)",
+  "production_threshold": 0.4,
+  "best_lgbm_params": {
+    "n_estimators": 200,
+    "learning_rate": 0.05,
+    "num_leaves": 7,
+    "min_child_samples": 50
+  },
+  "split": {
+    "train": 4929,
+    "val": 1057,
+    "test": 1057,
+    "churn_rate": {
+      "train": 0.2654,
+      "val": 0.2658,
+      "test": 0.2649
+    }
+  },
+  "cost_model": {
+    "false_negative": 5.0,
+    "false_positive": 1.0
+  },
+  "results": {
+    "Dummy (prior)": {
+      "validation": {
+        "pr_auc": 0.2658,
+        "roc_auc": 0.5,
+        "recall_at_precision_0.60": 0.0,
+        "f1_macro": 0.4233,
+        "f1_churn": 0.0,
+        "precision_churn": 0.0,
+        "recall_churn": 0.0,
+        "brier": 0.1952,
+        "expected_cost_per_customer": 1.3292,
+        "threshold": 0.5,
+        "confusion_matrix": {
+          "tn": 776,
+          "fp": 0,
+          "fn": 281,
+          "tp": 0
+        }
+      },
+      "test": {
+        "pr_auc": 0.2649,
+        "roc_auc": 0.5,
+        "recall_at_precision_0.60": 0.0,
+        "f1_macro": 0.4237,
+        "f1_churn": 0.0,
+        "precision_churn": 0.0,
+        "recall_churn": 0.0,
+        "brier": 0.1947,
+        "expected_cost_per_customer": 1.3245,
+        "threshold": 0.5,
+        "confusion_matrix": {
+          "tn": 777,
+          "fp": 0,
+          "fn": 280,
+          "tp": 0
+        }
+      }
+    },
+    "Heuristic (contract x tenure)": {
+      "validation": {
+        "pr_auc": 0.49,
+        "roc_auc": 0.7708,
+        "recall_at_precision_0.60": 0.0,
+        "f1_macro": 0.6253,
+        "f1_churn": 0.5572,
+        "precision_churn": 0.4127,
+        "recall_churn": 0.8577,
+        "brier": 0.1614,
+        "expected_cost_per_customer": 0.5137,
+        "threshold": 0.13,
+        "confusion_matrix": {
+          "tn": 433,
+          "fp": 343,
+          "fn": 40,
+          "tp": 241
+        }
+      },
+      "test": {
+        "pr_auc": 0.5143,
+        "roc_auc": 0.791,
+        "recall_at_precision_0.60": 0.45,
+        "f1_macro": 0.6387,
+        "f1_churn": 0.5724,
+        "precision_churn": 0.4237,
+        "recall_churn": 0.8821,
+        "brier": 0.1549,
+        "expected_cost_per_customer": 0.474,
+        "threshold": 0.13,
+        "confusion_matrix": {
+          "tn": 441,
+          "fp": 336,
+          "fn": 33,
+          "tp": 247
+        }
+      }
+    },
+    "Logistic regression (balanced)": {
+      "validation": {
+        "pr_auc": 0.6256,
+        "roc_auc": 0.829,
+        "recall_at_precision_0.60": 0.5872,
+        "f1_macro": 0.6766,
+        "f1_churn": 0.6007,
+        "precision_churn": 0.4602,
+        "recall_churn": 0.8648,
+        "brier": 0.1698,
+        "expected_cost_per_customer": 0.4494,
+        "threshold": 0.375,
+        "confusion_matrix": {
+          "tn": 491,
+          "fp": 285,
+          "fn": 38,
+          "tp": 243
+        }
+      },
+      "test": {
+        "pr_auc": 0.6401,
+        "roc_auc": 0.8491,
+        "recall_at_precision_0.60": 0.6321,
+        "f1_macro": 0.6744,
+        "f1_churn": 0.606,
+        "precision_churn": 0.4559,
+        "recall_churn": 0.9036,
+        "brier": 0.167,
+        "expected_cost_per_customer": 0.4134,
+        "threshold": 0.375,
+        "confusion_matrix": {
+          "tn": 475,
+          "fp": 302,
+          "fn": 27,
+          "tp": 253
+        }
+      }
+    },
+    "LightGBM (balanced)": {
+      "validation": {
+        "pr_auc": 0.6419,
+        "roc_auc": 0.8355,
+        "recall_at_precision_0.60": 0.6762,
+        "f1_macro": 0.7013,
+        "f1_churn": 0.6176,
+        "precision_churn": 0.4896,
+        "recall_churn": 0.8363,
+        "brier": 0.1621,
+        "expected_cost_per_customer": 0.4494,
+        "threshold": 0.4,
+        "confusion_matrix": {
+          "tn": 531,
+          "fp": 245,
+          "fn": 46,
+          "tp": 235
+        }
+      },
+      "test": {
+        "pr_auc": 0.6718,
+        "roc_auc": 0.8533,
+        "recall_at_precision_0.60": 0.6964,
+        "f1_macro": 0.6988,
+        "f1_churn": 0.6207,
+        "precision_churn": 0.4831,
+        "recall_churn": 0.8679,
+        "brier": 0.1593,
+        "expected_cost_per_customer": 0.421,
+        "threshold": 0.4,
+        "confusion_matrix": {
+          "tn": 517,
+          "fp": 260,
+          "fn": 37,
+          "tp": 243
+        }
+      }
+    }
+  },
+  "lgbm_search": [
+    {
+      "n_estimators": 200,
+      "learning_rate": 0.03,
+      "num_leaves": 7,
+      "min_child_samples": 20,
+      "val_pr_auc": 0.6377
+    },
+    {
+      "n_estimators": 200,
+      "learning_rate": 0.03,
+      "num_leaves": 7,
+      "min_child_samples": 50,
+      "val_pr_auc": 0.637
+    },
+    {
+      "n_estimators": 200,
+      "learning_rate": 0.03,
+      "num_leaves": 15,
+      "min_child_samples": 20,
+      "val_pr_auc": 0.6322
+    },
+    {
+      "n_estimators": 200,
+      "learning_rate": 0.03,
+      "num_leaves": 15,
+      "min_child_samples": 50,
+      "val_pr_auc": 0.6331
+    },
+    {
+      "n_estimators": 200,
+      "learning_rate": 0.05,
+      "num_leaves": 7,
+      "min_child_samples": 20,
+      "val_pr_auc": 0.6354
+    },
+    {
+      "n_estimators": 200,
+      "learning_rate": 0.05,
+      "num_leaves": 7,
+      "min_child_samples": 50,
+      "val_pr_auc": 0.6419
+    },
+    {
+      "n_estimators": 200,
+      "learning_rate": 0.05,
+      "num_leaves": 15,
+      "min_child_samples": 20,
+      "val_pr_auc": 0.631
+    },
+    {
+      "n_estimators": 200,
+      "learning_rate": 0.05,
+      "num_leaves": 15,
+      "min_child_samples": 50,
+      "val_pr_auc": 0.6302
+    },
+    {
+      "n_estimators": 400,
+      "learning_rate": 0.03,
+      "num_leaves": 7,
+      "min_child_samples": 20,
+      "val_pr_auc": 0.6351
+    },
+    {
+      "n_estimators": 400,
+      "learning_rate": 0.03,
+      "num_leaves": 7,
+      "min_child_samples": 50,
+      "val_pr_auc": 0.6393
+    },
+    {
+      "n_estimators": 400,
+      "learning_rate": 0.03,
+      "num_leaves": 15,
+      "min_child_samples": 20,
+      "val_pr_auc": 0.6307
+    },
+    {
+      "n_estimators": 400,
+      "learning_rate": 0.03,
+      "num_leaves": 15,
+      "min_child_samples": 50,
+      "val_pr_auc": 0.6278
+    },
+    {
+      "n_estimators": 400,
+      "learning_rate": 0.05,
+      "num_leaves": 7,
+      "min_child_samples": 20,
+      "val_pr_auc": 0.6342
+    },
+    {
+      "n_estimators": 400,
+      "learning_rate": 0.05,
+      "num_leaves": 7,
+      "min_child_samples": 50,
+      "val_pr_auc": 0.64
+    },
+    {
+      "n_estimators": 400,
+      "learning_rate": 0.05,
+      "num_leaves": 15,
+      "min_child_samples": 20,
+      "val_pr_auc": 0.626
+    },
+    {
+      "n_estimators": 400,
+      "learning_rate": 0.05,
+      "num_leaves": 15,
+      "min_child_samples": 50,
+      "val_pr_auc": 0.6207
+    }
+  ],
+  "top_feature_importance_gain": {
+    "Contract_Month-to-month": 8520.4,
+    "tenure": 2598.3,
+    "Contract_Two year": 1373.0,
+    "InternetService_Fiber optic": 1294.5,
+    "TotalCharges": 1265.2,
+    "charge_ratio": 1187.5,
+    "MonthlyCharges": 1168.0,
+    "OnlineSecurity_No": 1147.0,
+    "avg_monthly_spend": 975.1,
+    "TechSupport_No": 962.4,
+    "PaymentMethod_Electronic check": 650.3,
+    "Contract_One year": 543.1,
+    "StreamingMovies_Yes": 326.1,
+    "PaperlessBilling_No": 321.1,
+    "OnlineBackup_No": 169.3
+  },
+  "training_seconds": 3.7
+}

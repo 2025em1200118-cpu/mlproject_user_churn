@@ -1,0 +1,134 @@
+[
+  {
+    "case": "Valid reference payload",
+    "endpoint": "/predict",
+    "status": 200,
+    "outcome": "p=0.873, source=model, warnings=-"
+  },
+  {
+    "case": "Missing numeric (TotalCharges=null)",
+    "endpoint": "/predict",
+    "status": 200,
+    "outcome": "p=0.791, source=model, warnings=['missing:TotalCharges (imputed)']"
+  },
+  {
+    "case": "Missing field omitted entirely (Contract)",
+    "endpoint": "/predict",
+    "status": 200,
+    "outcome": "p=0.520, source=model, warnings=['missing:Contract (imputed)']"
+  },
+  {
+    "case": "All optional features missing (ID only)",
+    "endpoint": "/predict",
+    "status": 200,
+    "outcome": "p=0.103, source=model, warnings=['19 x missing:* (imputed)', 'low_confidence:100% of features missing']"
+  },
+  {
+    "case": "Unseen category (PaymentMethod='Crypto wallet')",
+    "endpoint": "/predict",
+    "status": 200,
+    "outcome": "p=0.855, source=model, warnings=['unseen_category:PaymentMethod=Crypto wallet']"
+  },
+  {
+    "case": "Unseen category (Contract='Three year')",
+    "endpoint": "/predict",
+    "status": 200,
+    "outcome": "p=0.520, source=model, warnings=['unseen_category:Contract=Three year']"
+  },
+  {
+    "case": "Extreme outlier (MonthlyCharges=50,000)",
+    "endpoint": "/predict",
+    "status": 200,
+    "outcome": "p=0.867, source=model, warnings=['out_of_range:MonthlyCharges=50000.0 (clipped to [18.8, 117.829])']"
+  },
+  {
+    "case": "Extreme outlier (tenure=1000 months)",
+    "endpoint": "/predict",
+    "status": 200,
+    "outcome": "p=0.448, source=model, warnings=['out_of_range:tenure=1000.0 (clipped to [0, 72])']"
+  },
+  {
+    "case": "Impossible value (tenure=-5)",
+    "endpoint": "/predict",
+    "status": 422,
+    "outcome": "tenure: Input should be greater than or equal to 0"
+  },
+  {
+    "case": "Absurd magnitude (MonthlyCharges=1e9)",
+    "endpoint": "/predict",
+    "status": 422,
+    "outcome": "MonthlyCharges: Input should be less than or equal to 100000"
+  },
+  {
+    "case": "Wrong type (tenure='twelve')",
+    "endpoint": "/predict",
+    "status": 422,
+    "outcome": "tenure: Input should be a valid number, unable to parse string as a number"
+  },
+  {
+    "case": "Wrong type (tenure=true)",
+    "endpoint": "/predict",
+    "status": 422,
+    "outcome": "tenure: Value error, boolean is not a valid number"
+  },
+  {
+    "case": "Numeric as string (tenure='12') - coerced",
+    "endpoint": "/predict",
+    "status": 200,
+    "outcome": "p=0.699, source=model, warnings=-"
+  },
+  {
+    "case": "Invalid enum (SeniorCitizen=2)",
+    "endpoint": "/predict",
+    "status": 422,
+    "outcome": "SeniorCitizen: Input should be 0 or 1"
+  },
+  {
+    "case": "Unknown extra field (tenur=5)",
+    "endpoint": "/predict",
+    "status": 422,
+    "outcome": "tenur: Extra inputs are not permitted"
+  },
+  {
+    "case": "Missing required ID",
+    "endpoint": "/predict",
+    "status": 422,
+    "outcome": "customerID: Field required"
+  },
+  {
+    "case": "Empty string category (gender='')",
+    "endpoint": "/predict",
+    "status": 422,
+    "outcome": "gender: String should have at least 1 character"
+  },
+  {
+    "case": "Empty JSON object",
+    "endpoint": "/predict",
+    "status": 422,
+    "outcome": "customerID: Field required"
+  },
+  {
+    "case": "Non-JSON body",
+    "endpoint": "/predict",
+    "status": 422,
+    "outcome": "0: JSON decode error"
+  },
+  {
+    "case": "Empty batch",
+    "endpoint": "/predict/batch",
+    "status": 422,
+    "outcome": "records: List should have at least 1 item after validation, not 0"
+  },
+  {
+    "case": "Batch with one bad record",
+    "endpoint": "/predict/batch",
+    "status": 422,
+    "outcome": "records.1.tenure: Input should be greater than or equal to 0"
+  },
+  {
+    "case": "Simulated model outage (FORCE_FALLBACK=1)",
+    "endpoint": "/predict",
+    "status": 200,
+    "outcome": "p=0.538, source=fallback, model_version=fallback-heuristic; /health status=degraded"
+  }
+]
